@@ -2,7 +2,7 @@ All design choices in this project are Convex Optimization Problems (COPs). By d
 
 There is a much better way to implement the whole framework, which is to calculate everything in tensors using PyTorch. However, since it takes a lot of time to come up with a differentiable algorithm to find the cross-section properties, we choose to stick with the current discrete approach. If you are gifted, you can rewrite the whole thing in PyTorch instead of NumPy so that you can use gradient-based optimization to replace the current search-based approach.
 
-### Cross-section Optimization
+# Cross-section Optimization
 
 The following example is optimizing the cross-section dimensions when the width of the matboard is 400, so that the surface lengths of the cross-section must add up to 400, and the top must be wider than the bottom. There are some other constraints applied to the range of the parameters, such as the height must be a multiple of 20. See details in the project handout.
 
