@@ -1,11 +1,8 @@
 # Safety Factors
 
-Once we have the bridge, we can now evaluate its performance. To do this, we need to use the `Evaluator` class.
-Currently, it only supports evaluating with a uniform material. In the example below, we use the default material, which
-is the matboard.
+Once we have the bridge, we can now evaluate its performance. To do this, we need to use the `Evaluator` class. Currently, it only supports evaluating with a uniform material. In the example below, we use the default material, which is the matboard.
 
-The coordinate system we use is coherent with the sign convention above, where the position of the train is the position
-of the first wheel.
+The coordinate system we use is coherent with the sign convention above, where the position of the train is the position of the first wheel.
 
 We can plot the safety factors against train positions.
 
@@ -20,8 +17,7 @@ evaluator.plot_safety_factors(save_as="assets/images/safety_factors.png")
 
 ![safety factors](https://github.com/ATATC/CIV102-Bridge-Project/blob/a47a5f9af9bdbc3bc775fe749b4e64fca2ca68d7/assets/images/safety_factors.png)
 
-Notice that the factor of safety of glue is way too high, so all other curves are squeezed together. We can set
-the color of glue to `None` to remove it from the plot.
+Notice that the factor of safety of glue is way too high, so all other curves are squeezed together. We can set the color of glue to `None` to remove it from the plot.
 
 ```python
 from bridger import *
@@ -48,9 +44,7 @@ evaluator = Evaluator(bridge, Material())
 safety_factors = evaluator.pass_the_train()
 ```
 
-`Evaluator.pass_the_train()` returns six lists of safety factors. Each list corresponds to the safety factors when the
-train is at different positions. We can then calculate the dead zones, also known as the intervals where any type of
-safety factor is less than the threshold (1 by default, 0.6 in this case).
+`Evaluator.pass_the_train()` returns six lists of safety factors. Each list corresponds to the safety factors when the train is at different positions. We can then calculate the dead zones, also known as the intervals where any type of safety factor is less than the threshold (1 by default, 0.6 in this case).
 
 ```python
 from bridger import *
@@ -63,9 +57,7 @@ dead_zones = evaluator.dead_zones(*safety_factors)
 print(dead_zones)  # [(20, 343)]
 ```
 
-The dead zones are tuples of two integers representing the start and end positions of each interval. `[(20, 343)]` means
-that when the first wheel of the train is at any position between 20 and 343 millimeters from the start, the bridge will
-fail.
+The dead zones are tuples of two integers representing the start and end positions of each interval. `[(20, 343)]` means that when the first wheel of the train is at any position between 20 and 343 millimeters from the start, the bridge will fail.
 
 # Maximum Load
 
