@@ -1,1 +1,1 @@
-This section is in [README](https://github.com/ATATC/CIV102-Bridge-Project).
+This section is in [README](https://github.com/ATATC/CIV102-Bridge-Project?tab=readme-ov-file#quick-start).
