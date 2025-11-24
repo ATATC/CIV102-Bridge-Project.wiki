@@ -1,6 +1,6 @@
 # Basic Beam Bridge
 
-This section is mostly covered in Quick Start.
+This section is mostly covered in [Quick Start](https://github.com/ATATC/CIV102-Bridge-Project/wiki/Quick-Start).
 
 ```python
 from bridger import *
