@@ -79,4 +79,4 @@ cross_section = IBeam(933, 423, 43, 24)
 cross_section.visualize()
 ```
 
-![visualization](assets/images/visualization.png)
+![visualization](https://github.com/ATATC/CIV102-Bridge-Project/blob/a47a5f9af9bdbc3bc775fe749b4e64fca2ca68d7/assets/images/visualization.png)
