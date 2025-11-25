@@ -1,1 +1,1 @@
-In this Wiki, you will learn how to construct and analyze beam bridges. We do suggest you read the codes to get a more accurate understanding of the working principles behind these methods.
+In this Wiki, you will learn how to construct and analyze beam bridges. We do suggest you read the codes to get a more accurate understanding of the working principles behind these methods. Toggle "Pages" on the right of the page to begin.
