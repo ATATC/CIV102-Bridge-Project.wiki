@@ -59,8 +59,8 @@ class CustomBridge(BeamBridge):
         r_start, r_end = self.reaction_forces()
         v = [r_start]
         for i, p in enumerate(self._loads):
-            if self._wheel_positions[i] >= .5 * self._length:
-                v.append(r_end)
+            if len(v) == i + 1 and self._wheel_positions[i] >= .5 * self._length:
+                v.append(v[-1] + r_end)
             v.append(float(v[-1] - p))
         return v
 
