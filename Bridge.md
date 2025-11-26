@@ -37,4 +37,42 @@ print(evaluator.maximum_load())  # (402.24314942828937, 'shear buckling')
 
 # Custom Reaction Forces
 
-This year, the supporting positions are simply the ends. It is highly likely that you have more complicated reaction force positions. To adapt to those, you need to create a new class inheriting from `BeamBridge` and override only two methods: `reaction_forces()` and `shear_forces()`.
+This year, the supporting positions are simply the ends. It is highly likely that you have more complicated reaction force positions. To adapt to those, you need to create a new class inheriting from `BeamBridge` and override only three methods: `reaction_forces()`, `shear_forces()`, and `expanded_shear_forces()`.
+
+For example, we can move the right supporting point (`r_end`) to the center.
+
+```python
+from typing import override
+
+import numpy as np
+from bridger import BeamBridge
+
+
+class CustomBridge(BeamBridge):
+    @override
+    def reaction_forces(self) -> tuple[float, float]:
+        r_end = 2 * float((self._wheel_positions * self._loads).sum()) / self._length
+        return self._train_load - r_end, r_end
+
+    @override
+    def shear_forces(self) -> list[float]:
+        r_start, r_end = self.reaction_forces()
+        v = [r_start]
+        for i, p in enumerate(self._loads):
+            if self._wheel_positions[i] >= .5 * self._length:
+                v.append(r_end)
+            v.append(float(v[-1] - p))
+        return v
+
+    @override
+    def expanded_shear_forces(self, x: np.ndarray) -> np.ndarray:
+        v = np.zeros_like(x)
+        v0 = self.shear_forces()
+        v[:] = v0[0]
+        positions = list(self._wheel_positions) + [.5 * self._length]
+        positions.sort()
+        for i, pos in enumerate(positions):
+            v[x > pos] = v0[i + 1]
+        v[x > self._length] = v0[-1]
+        return v
+```
