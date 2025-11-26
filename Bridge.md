@@ -34,3 +34,7 @@ bridge = VaryingBeamBridge(452, cross_section)
 evaluator = Evaluator(bridge, material)
 print(evaluator.maximum_load())  # (402.24314942828937, 'shear buckling')
 ```
+
+# Custom Reaction Forces
+
+This year, the supporting positions are simply the ends. It is highly likely that you have more complicated reaction force positions. To adapt to those, you need to create a new class inheriting from `BeamBridge` and override only two methods: `reaction_forces()` and `shear_forces()`.
