@@ -1,1 +1,3 @@
-In this Wiki, you will learn how to construct and analyze beam bridges. We do suggest you read the codes to get a more accurate understanding of the working principles behind these methods. Toggle "Pages" on the right of the page to begin.
+In this Wiki, you will learn how to construct and analyze beam bridges. **Toggle "Pages" on the right of the page to begin**.
+
+We do suggest you read the codes to get a more accurate understanding of the working principles behind these methods. In addition, if you are using the framework for a bridge that violates any of the assumptions we make, including that the reaction forces only exist on the very ends and all loads are point loads, you will have to read the raw codes and implement custom classes that inherit from the base classes we provide to override some hardcoded methods. An example is [how to support custom reaction forces](https://github.com/ATATC/CIV102-Bridge-Project/wiki/Bridge#custom-reaction-forces).
